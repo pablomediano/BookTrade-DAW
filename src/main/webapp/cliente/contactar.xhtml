@@ -1,0 +1,103 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Información de Contacto</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <f:metadata>
+            <f:viewParam name="codigoSolicitud" />
+            <f:event type="preRenderView" listener="#{SolicitudCambio.cargarSolicitudDesdeURL}" />
+        </f:metadata>
+        <h:form id="formContacto">
+            <h:panelGrid columns="2" styleClass="table table-bordered w-50 mx-auto mt-4">
+
+                <h:outputLabel value="Nombre completo:" />
+                <h:outputText value="#{SolicitudCambio.solicitud.usuario.nombre}" />
+
+                <h:outputLabel value="Nombre de usuario:" />
+                <h:outputText value="#{SolicitudCambio.solicitud.usuario.nombreUsuario}" />
+
+                <h:outputLabel value="Correo electrónico:" />
+                <h:panelGroup layout="block">
+                    <h:outputText id="correoUsuario"
+                                  value="#{SolicitudCambio.solicitud.usuario.email}"
+                                  escape="true"
+                                  styleClass="correo-usuario" />
+
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm ms-2"
+                            onclick="copiarCorreo()">
+                        📋 Copiar
+                    </button>
+
+                </h:panelGroup>
+
+
+
+            </h:panelGrid>
+
+            <div class="text-center mt-4">
+                <h:button value="Volver a Ofertas" outcome="/cliente/offers.xhtml" styleClass="btn btn-primary" />
+            </div>
+        </h:form>
+        <script>
+            function copiarCorreo() {
+                const correoSpan = document.querySelector('.correo-usuario');
+                if (correoSpan) {
+                    const correo = correoSpan.textContent.trim();
+
+                    const textarea = document.createElement('textarea');
+                    textarea.value = correo;
+                    textarea.style.position = 'fixed'; // evitar scroll
+                    textarea.style.opacity = '0'; // invisible
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    try {
+                        const resultado = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        if (resultado) {
+                            alert("Correo copiado al portapapeles");
+                        } else {
+                            alert("No se pudo copiar el correo");
+                        }
+                    } catch (err) {
+                        alert("Error al copiar: " + err);
+                        document.body.removeChild(textarea);
+                    }
+
+                } else {
+                    alert("No se encontró el correo");
+                }
+            }
+        </script>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+
+
+
+</ui:composition>

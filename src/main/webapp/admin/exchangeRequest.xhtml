@@ -1,0 +1,77 @@
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="jakarta.faces.core"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Realizar una solicitud de intercambio</h1>
+        <p>Aquí podrás realizar una solicitud de intercambio y ofrecerla al resto de usuarios.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <h2>Crear solicitud de intercambio</h2>
+        <p>Completa los datos para solicitar un intercambio de libros.</p>
+
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{SolicitudCambio.nuevaSolicitud}" />
+        </f:metadata>
+
+
+        <h:form>
+            <h:messages globalOnly="true" showSummary="true" showDetail="false" style="color: red; font-weight: bold; list-style-type: none;" />
+
+            <div class="row g-3">
+
+                <!-- Libro que ofrece -->
+                <div class="col-md-6">
+                    <h:outputLabel for="libroOfrecido" value="Libro que ofreces" styleClass="form-label" />
+                    <h:inputText id="libroOfrecido" value="#{SolicitudCambio.solicitud.libroOfrecido}" styleClass="form-control" placeholder="Título del libro que ofreces" />
+                </div>
+
+
+                <div class="col-md-6">
+                    <h:outputLabel for="libroDeseado" value="Libro que deseas obtener" styleClass="form-label" />
+                    <h:inputText id="libroDeseado" value="#{SolicitudCambio.solicitud.libroDeseado}" styleClass="form-control" placeholder="Título del libro que deseas" />
+                </div>
+
+
+                <div class="col-md-12">
+                    <h:outputLabel for="comentarios" value="Comentarios adicionales" styleClass="form-label" />
+                    <h:inputTextarea id="comentarios" value="#{SolicitudCambio.solicitud.comentarios}" styleClass="form-control" rows="3" placeholder="Escribe detalles adicionales sobre el intercambio" />
+                </div>
+
+
+                <div class="col-12">
+                    <h:commandButton value="Confirmar solicitud" action="#{SolicitudCambio.enviarSolicitud}" styleClass="btn btn-primary w-100" />
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

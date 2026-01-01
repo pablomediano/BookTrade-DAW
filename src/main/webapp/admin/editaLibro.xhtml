@@ -1,0 +1,72 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Edita Libro - #{ctrlLibros.libro.titulo}</h1>
+        <p>Editando el libro: #{ctrlLibros.libro.titulo}</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <ui:define name="metadata">
+            <f:metadata>
+                <f:viewParam name="id" value="#{ctrlLibros.libro.id}"/>
+                <f:viewAction action="#{ctrlLibros.recupera()}" />
+            </f:metadata>
+        </ui:define>
+
+        <h:form>
+            <h:panelGrid columns="2" styleClass="table table-bordered">
+                <h:outputLabel for="titulo" value="Título:" />
+                <h:inputText id="titulo" value="#{ctrlLibros.libro.titulo}" required="true" />
+
+                <h:outputLabel for="autor" value="Autor:" />
+                <h:inputText id="autor" value="#{ctrlLibros.libro.autor}" required="true" />
+
+                <h:outputLabel for="descripcion" value="Descripción:" />
+                <h:inputTextarea id="descripcion" value="#{ctrlLibros.libro.descripcion}" required="true" rows="4" />
+
+                <h:outputLabel for="estado" value="Estado:" />
+                <h:selectOneMenu id="estado" value="#{ctrlLibros.libro.estado}">
+                    <f:selectItem itemValue="Nuevo" itemLabel="Nuevo" />
+                    <f:selectItem itemValue="Usado - Buen estado" itemLabel="Usado - Buen estado" />
+                    <f:selectItem itemValue="Usado - Aceptable" itemLabel="Usado - Aceptable" />
+                </h:selectOneMenu>
+            </h:panelGrid>
+
+            <h:commandButton value="Guardar cambios" action="#{ctrlLibros.actualizaLibro()}" styleClass="btn btn-primary" />
+            <h:commandButton value="Cancelar" action="listadoLibros" immediate="true" styleClass="btn btn-secondary" />
+        </h:form>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+</ui:composition>

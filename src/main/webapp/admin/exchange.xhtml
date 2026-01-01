@@ -1,0 +1,52 @@
+<ui:composition
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Intercambio de libros</h1>
+        <p>Intercambia libros con otros usuarios.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <div class="mt-4">
+            <p>Aquí podrás gestionar tus libros para intercambiar con otras personas.</p>
+
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <h:link outcome="exchangeRequest" styleClass="btn btn-success">
+                    <i class="bi bi-envelope"></i> Solicitar intercambio
+                </h:link>
+                <h:link outcome="offers" styleClass="btn btn-warning">
+                    <i class="bi bi-tags"></i> Ver ofertas de intercambio
+                </h:link>
+            </div>
+        </div>
+    </ui:define>
+
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+
+</ui:composition>

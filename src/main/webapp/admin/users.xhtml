@@ -1,0 +1,92 @@
+<ui:composition
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Lista de Usuarios</h1>
+        <p>Usuarios registrados en el sistema.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <h:form id="formUsuarios">
+            <h:dataTable value="#{ctrlUsuarios.usuarios}" var="usuario" styleClass="table table-striped">
+                <h:column>
+                    <f:facet name="header">Nombre</f:facet>
+                    #{usuario.nombre}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Apellido 1</f:facet>
+                    #{usuario.apellido1}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Apellido 2</f:facet>
+                    #{usuario.apellido2}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Sexo</f:facet>
+                    #{usuario.sexo}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    #{usuario.email}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Fecha de Nacimiento</f:facet>
+                    <h:outputText value="#{usuario.fechaNacimiento}">
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Nombre de Usuario</f:facet>
+                    #{usuario.nombreUsuario}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Acciones</f:facet>
+                    <h:button styleClass="btn btn-success btn-sm me-2" value="Visualizar" outcome="userData">
+                        <f:param name="nombreUsuario" value="#{usuario.nombreUsuario}" />
+                    </h:button>
+                    <h:button styleClass="btn btn-warning btn-sm" value="Editar" outcome="updateUser">
+                        <f:param name="nombreUsuario" value="#{usuario.nombreUsuario}" />
+                    </h:button>
+                    <h:commandButton value="Eliminar" action="#{ctrlUsuarios.borra(usuario)}" styleClass="btn btn-danger btn-sm" style="margin-left: 10px;"/>
+                </h:column>
+            </h:dataTable>
+
+        </h:form>
+
+        <h:messages id="mensajes" styleClass="text-danger" />
+        <h:button styleClass="btn btn-primary btn-sm" value="Nuevo Registro" outcome="register"/>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link active">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,123 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Editar Solicitud</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <f:metadata>
+            <f:viewParam name="codigoSolicitud" />
+            <f:event type="preRenderView" listener="#{SolicitudCambio.cargarSolicitudDesdeURL}" />
+        </f:metadata>
+
+        <h:form id="editForm">
+            <h3 class="mb-4">Modificar Detalles de la Solicitud</h3>
+
+            <div class="row g-3">
+
+                <!-- Usuario -->
+                <div class="col-md-6">
+                    <h:outputLabel for="usuarioEdit" value="Usuario:" styleClass="form-label" />
+                    <h:inputText id="usuarioEdit"
+                                 value="#{SolicitudCambio.solicitud.usuario.nombreUsuario}"
+                                 readonly="true"
+                                 styleClass="form-control" />
+                </div>
+
+                <!-- Libro ofrecido -->
+                <div class="col-md-6">
+                    <h:outputLabel for="libroOfrecidoEdit" value="Libro Ofrecido:" styleClass="form-label" />
+                    <h:selectOneMenu id="libroOfrecidoEdit"
+                                     value="#{SolicitudCambio.libroSeleccionadoId}"
+                                     styleClass="form-select"
+                                     required="true"
+                                     requiredMessage="Debes seleccionar un libro que ofreces.">
+                        <f:ajax listener="#{SolicitudCambio.actualizaLibroSeleccionado}" render="estadoLibroEdit" />
+                        <f:selectItem itemLabel="-- Selecciona un libro --" itemValue="#{null}" />
+                        <f:selectItems value="#{SolicitudCambio.misLibros}"
+                                       var="libro"
+                                       itemValue="#{libro.id}"
+                                       itemLabel="#{libro.titulo}" />
+                    </h:selectOneMenu>
+                    <h:message for="libroOfrecidoEdit" styleClass="text-danger" />
+                </div>
+
+                <!-- Estado del libro -->
+                <div class="col-md-6">
+                    <h:outputLabel for="estadoLibroEdit" value="Estado del Libro:" styleClass="form-label" />
+                    <h:inputText id="estadoLibroEdit"
+                                 value="#{SolicitudCambio.libroSeleccionado.estado}"
+                                 readonly="true"
+                                 styleClass="form-control" />
+                </div>
+
+                <!-- Libro deseado -->
+                <div class="col-md-6">
+                    <h:outputLabel for="libroDeseadoEdit" value="Libro Deseado:" styleClass="form-label" />
+                    <h:inputText id="libroDeseadoEdit"
+                                 value="#{SolicitudCambio.solicitud.libroDeseado}"
+                                 required="true"
+                                 requiredMessage="Debes escribir el título del libro que deseas"
+                                 styleClass="form-control" />
+                    <h:message for="libroDeseadoEdit" styleClass="text-danger" />
+                </div>
+
+                <!-- Comentarios -->
+                <div class="col-12">
+                    <h:outputLabel for="comentariosEdit" value="Comentarios:" styleClass="form-label" />
+                    <h:inputTextarea id="comentariosEdit"
+                                     value="#{SolicitudCambio.solicitud.comentarios}"
+                                     styleClass="form-control"
+                                     rows="3" />
+                </div>
+
+                <!-- Botones -->
+                <div class="col-12 d-flex justify-content-center gap-3">
+                    <h:commandButton value="Actualizar Solicitud"
+                                     action="#{SolicitudCambio.actualizarSolicitud()}"
+                                     styleClass="btn btn-primary"
+                                     onclick="return confirm('¿Estás seguro de que quieres actualizar esta solicitud?');">
+                        <f:ajax execute="@form" render="editForm" />
+                    </h:commandButton>
+
+                    <h:button value="Cancelar"
+                              outcome="/cliente/offers.xhtml"
+                              styleClass="btn btn-secondary" />
+                </div>
+
+            </div>
+        </h:form>
+
+        <!-- jQuery y JS unificado -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+                integrity="sha256-/xUj+3OJ+YRFhv9sE6MzW3E1pIyyM7gXp3+1XRo8gZE="
+                crossorigin="anonymous"></script>
+        <h:outputScript library="js" name="solicitud.js" target="body" />
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

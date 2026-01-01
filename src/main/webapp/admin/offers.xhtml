@@ -1,0 +1,118 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Ofertas de Intercambio</h1>
+        <p>Aquí puedes ver las ofertas de intercambio disponibles y contactar con los usuarios.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <h:form id="offersForm">
+
+            <h:panelGroup id="mensajeNoOfertas" layout="block"
+                          styleClass="alert alert-warning text-center"
+                          rendered="#{empty SolicitudCambio.listaOfertas}">
+                <h:outputText value="No hay ofertas en este momento. Vuelve más tarde." />
+            </h:panelGroup>
+
+
+
+
+            <h:dataTable id="tablaSolicitudes" value="#{SolicitudCambio.listaOfertas}" var="oferta"
+                         styleClass="table table-striped text-center"
+                         rendered="#{not empty SolicitudCambio.listaOfertas}">
+
+                <h:column>
+                    <f:facet name="header">Código de Solicitud</f:facet>
+                    #{oferta.codigoSolicitud}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Usuario</f:facet>
+                    #{oferta.usuario.nombreUsuario}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Libro Ofrecido</f:facet>
+                    #{oferta.libroOfrecido}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Estado</f:facet>
+                    #{oferta.libroOfrecido.getEstado()}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Libro Deseado</f:facet>
+                    #{oferta.libroDeseado}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Comentarios</f:facet>
+                    #{oferta.comentarios}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Fecha</f:facet>
+                    #{oferta.fechaSolicitud}
+                </h:column>
+
+
+                <h:column style="text-align: center; vertical-align: middle;">
+                    <f:facet name="header">Acciones</f:facet>
+
+                    <h:panelGroup layout="block" style="display: flex; justify-content: center; gap: 10px;">
+                        <h:commandButton value="Contactar"
+                                         action="#{SolicitudCambio.contactar(oferta)}"
+                                         styleClass="btn btn-success btn-sm" />
+
+                        <h:commandButton value="Eliminar"
+                                         action="#{SolicitudCambio.eliminarSolicitud(oferta)}"
+                                         styleClass="btn btn-danger btn-sm"
+                                         onclick="return confirm('¿Estás seguro de que quieres eliminar esta solicitud?');">
+                            <f:ajax execute="@this" render="offersForm tablaSolicitudes mensajeNoOfertas" />
+                        </h:commandButton>
+
+
+
+                        <h:link value="Editar"
+                                outcome="updateRequest.xhtml"
+                                styleClass="btn btn-warning btn-sm">
+                            <f:param name="codigoSolicitud" value="#{oferta.codigoSolicitud}" />
+                        </h:link>
+
+                    </h:panelGroup>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <h:button value="Volver a Inicio" outcome="/cliente/home.xhtml" styleClass="btn btn-primary" />
+            <h:button value="Crear Oferta de Intercambio" outcome="/cliente/exchangeRequest.xhtml" styleClass="btn btn-primary" />
+        </div>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

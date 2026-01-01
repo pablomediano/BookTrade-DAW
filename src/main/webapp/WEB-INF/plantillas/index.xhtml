@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Intercambio de libros - Book Trade" />
+
+    <title><ui:insert name="title">Book Trade - Intercambio de Libros</ui:insert></title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="#{request.contextPath}/resources/css/styles.css"/>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+    <style>
+        /* Aquí ya no hay estilos para las notificaciones */
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem("theme") || "auto";
+            document.documentElement.setAttribute("data-bs-theme", savedTheme);
+            document.querySelectorAll("[data-bs-theme-value]").forEach(button => {
+                button.addEventListener("click", () => {
+                    const theme = button.getAttribute("data-bs-theme-value");
+                    document.documentElement.setAttribute("data-bs-theme", theme);
+                    localStorage.setItem("theme", theme);
+                });
+            });
+        });
+    </script>
+</h:head>
+<h:body>
+    <div class="d-flex">
+        <div class="sidebar d-flex flex-column flex-shrink-0 p-3" style="width: 280px; height: 100vh;">
+            <h:outputLink value="#{request.contextPath}/cliente/home.xhtml" styleClass="d-flex align-items-center mb-3 mb-md-0 text-decoration-none">
+                <span class="fs-4 fw-bold">Book Trade</span>
+            </h:outputLink>
+            <hr/>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <ui:insert name="left"/>
+            </ul>
+            <hr/>
+        </div>
+
+        <div class="container-fluid p-4 text-center">
+            <header class="header text-center py-5 position-relative">
+                <ui:insert name="top"/>
+            </header>
+
+            <ui:insert name="extraContent"/>
+        </div>
+    </div>
+
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3" style="z-index: 1500;">
+        <button class="btn btn-secondary dropdown-toggle" id="theme-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-circle-half"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+                    <i class="bi bi-brightness-high me-2"></i> Light
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+                    <i class="bi bi-moon-stars me-2"></i> Dark
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto">
+                    <i class="bi bi-circle-half me-2"></i> Auto
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <footer class="footer text-center py-3 position-fixed bottom-0 w-100">
+        <h:panelGroup rendered="#{not empty request.remoteUser}">
+            <h:form>
+                <h:commandButton action="#{loginController.logout()}" value="Logout #{request.remoteUser}" styleClass="btn btn-secondary" />
+            </h:form>
+        </h:panelGroup>
+        <p>&#169; 2025 Book Trade. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</h:body>
+</html>

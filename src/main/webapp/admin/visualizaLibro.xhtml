@@ -1,0 +1,85 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Libro registrado</h1>
+        <p>Tu libro ha sido registrado con éxito.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <!-- Retrieve query-string parameters -->
+        <ui:define name="metadata">
+            <f:metadata>
+                <f:viewParam name="id" value="#{ctrlLibros.libro.id}"/>
+                <f:viewAction action="#{ctrlLibros.recupera()}" />
+            </f:metadata>
+        </ui:define>
+
+        <h2>Resumen de tu libro</h2>
+        <h3>"#{ctrlLibros.libro.titulo}"</h3>
+        <table class="table table-striped">
+            <tr>
+                <th>Código</th>
+                <td>#{ctrlLibros.libro.id}</td>
+            </tr>
+            <tr>
+                <th>Título</th>
+                <td>#{ctrlLibros.libro.titulo}</td>
+            </tr>
+            <tr>
+                <th>Autor</th>
+                <td>#{ctrlLibros.libro.autor}</td>
+            </tr>
+            <tr>
+                <th>Estado</th>
+                <td>#{ctrlLibros.libro.estado}</td>
+            </tr>
+            <tr>
+                <th>Descripción</th>
+                <td>#{ctrlLibros.libro.descripcion}</td>
+            </tr>
+        </table>
+
+        <div class="d-flex justify-content-center gap-2">
+            <h:button value="Editar" outcome="/cliente/editaLibro.xhtml" styleClass="btn btn-warning">
+                <f:param name="id" value="#{ctrlLibros.libro.id}" />
+            </h:button>
+
+            <h:button value="Libros registrados" outcome="/cliente/listadoLibros.xhtml" styleClass="btn btn-secondary" />
+        </div>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

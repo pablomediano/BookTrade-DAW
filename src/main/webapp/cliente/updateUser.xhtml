@@ -1,0 +1,71 @@
+<ui:composition
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Editar Usuario</h1>
+        <p>Modifique los datos del usuario.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <ui:define name="metadata">
+            <f:metadata>
+                <f:viewParam name="nombreUsuario" value="#{ctrlUsuarios.usuario.nombreUsuario}"/>
+                <f:viewAction action="#{ctrlUsuarios.editRow()}" />
+            </f:metadata>
+        </ui:define>
+        <h:form>
+            <h:panelGrid columns="2">
+                <h:outputLabel value="Nombre:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.nombre}" />
+
+                <h:outputLabel value="Apellido 1:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.apellido1}" />
+
+                <h:outputLabel value="Apellido 2:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.apellido2}" />
+
+                <h:outputLabel value="Sexo:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.sexo}" />
+
+                <h:outputLabel value="Email:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.email}" />
+
+                <h:outputLabel value="Fecha de Nacimiento:" />
+                <h:inputText value="#{ctrlUsuarios.usuario.fechaNacimiento}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </h:inputText>
+
+                <h:outputLabel value="Contraseña:" />
+                <h:inputSecret value="#{ctrlUsuarios.usuario.contrasena}" />
+
+                <h:commandButton value="Guardar" action="#{ctrlUsuarios.actualizaUsuario()}" />
+                <h:commandButton value="Cancelar" action="users?faces-redirect=true" immediate="true"/>
+
+            </h:panelGrid>
+        </h:form>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+
+</ui:composition>

@@ -1,0 +1,57 @@
+<ui:composition
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Iniciar sesión</h1>
+        <p>Accede a tu cuenta para intercambiar libros.</p>
+    </ui:define>
+
+
+    <ui:define name="extraContent">
+        <div class="container mt-4" style="max-width: 400px;">
+            <h:panelGroup rendered="#{param.error!=null}">
+                <p class="alert alert-danger">Error de autenticación</p>
+            </h:panelGroup>
+
+            <form action="#{request.contextPath}/j_security_check" method="POST">
+                <div class="mb-3">
+                    <label for="j_username" class="form-label">Nombre de usuario</label>
+                    <input type="text" name="j_username" id="j_username" class="form-control"
+                           placeholder="Tu nombre de usuario" required="required" />
+                </div>
+                <div class="mb-3">
+                    <label for="j_password" class="form-label">Contraseña</label>
+                    <input type="password" name="j_password" id="j_password" class="form-control"
+                           placeholder="Tu contraseña" required="required" />
+                </div>
+                <input type="submit" value="Acceder" class="btn btn-primary w-100" />
+            </form>
+
+        </div>
+
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="/home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link active">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="register" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+    </ui:define>
+
+
+</ui:composition>
+

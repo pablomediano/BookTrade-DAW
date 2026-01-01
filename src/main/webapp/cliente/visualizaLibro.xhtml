@@ -1,0 +1,124 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Libro registrado</h1>
+        <p>Tu libro ha sido registrado con éxito.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <ui:define name="metadata">
+            <f:metadata>
+                <f:viewParam name="id" value="#{ctrlLibros.libro.id}"/>
+                <f:viewAction action="#{ctrlLibros.recupera()}" />
+            </f:metadata>
+        </ui:define>
+
+        <h2>Resumen de tu libro</h2>
+        <h3>"#{ctrlLibros.libro.titulo}"</h3>
+        <table class="table table-striped">
+            <tr>
+                <th>Código</th>
+                <td>#{ctrlLibros.libro.id}</td>
+            </tr>
+            <tr>
+                <th>Título</th>
+                <td>#{ctrlLibros.libro.titulo}</td>
+            </tr>
+            <tr>
+                <th>Autor</th>
+                <td>#{ctrlLibros.libro.autor}</td>
+            </tr>
+            <tr>
+                <th>Estado</th>
+                <td>#{ctrlLibros.libro.estado}</td>
+            </tr>
+            <tr>
+                <th>Descripción</th>
+                <td>#{ctrlLibros.libro.descripcion}</td>
+            </tr>
+        </table>
+
+        <!-- tabla de comentarios -->
+        <h:panelGroup id="comentariosContainer">
+            <ui:fragment rendered="#{not empty ctrlComentarios.getComentarios(ctrlLibros.libro.id)}">
+                <h:dataTable id="comentariosDataTable" value="#{ctrlComentarios.getComentarios(ctrlLibros.libro.id)}" var="c"
+                             styleClass="table table-bordered">
+                    <!-- Usuario -->
+                    <h:column>
+                        <f:facet name="header">Usuario</f:facet>
+                        #{c.usuario.nombre}
+                    </h:column>
+                    <!-- Puntuación -->
+                    <h:column>
+                        <f:facet name="header">Puntuación</f:facet>
+                        #{c.puntuacion} / 5
+                    </h:column>
+                    <!-- Texto -->
+                    <h:column>
+                        <f:facet name="header">Comentario</f:facet>
+                        #{c.texto}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Acciones</f:facet>
+                        <!-- Botón editar -->
+                        <h:button value="Editar"
+                                  outcome="/cliente/editaComentario.xhtml"
+                                  styleClass="btn btn-warning btn-sm"
+                                  rendered="#{c.usuario.nombreUsuario eq ctrlComentarios.obtenerUsuarioActual().nombreUsuario}">
+                            <f:param name="idComentario" value="#{c.idCom}" />
+                        </h:button>
+
+                        <h:commandButton value="Eliminar"
+                                         action="#{ctrlComentarios.eliminarComentario(c.idCom)}"
+                                         styleClass="btn btn-danger btn-sm"
+                                         onclick="return confirm('¿Estás seguro de que quieres eliminar este comentario?');"
+                                         rendered="#{c.usuario.nombreUsuario eq ctrlComentarios.obtenerUsuarioActual().nombreUsuario or facesContext.externalContext.isUserInRole('ADMINISTRADORES')}">
+                            <f:ajax execute="@this" render="comentariosContainer"/>
+                        </h:commandButton>
+
+                    </h:column>
+                </h:dataTable>
+            </ui:fragment>
+        </h:panelGroup>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+            <h:button value="Editar" outcome="/cliente/editaLibro.xhtml" styleClass="btn btn-warning btn-sm">
+                <f:param name="id" value="#{ctrlLibros.libro.id}" />
+            </h:button>
+
+            <!-- Nuevo botón para añadir comentario -->
+            <h:link styleClass="btn btn-secondary btn-sm" value="Comentar" outcome="registraComentario">
+                <f:param name="idLibro" value="#{ctrlLibros.libro.id}" />
+            </h:link>
+
+            <h:button value="Libros registrados" outcome="/cliente/listadoLibros.xhtml" styleClass="btn btn-secondary btn-sm" />
+        </div>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>
+
+

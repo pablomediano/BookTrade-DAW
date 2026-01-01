@@ -1,0 +1,11 @@
+<ui:composition template="/WEB-INF/plantillas/error-template.xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html">
+    <ui:define name="title">Error 404 - No encontrado</ui:define>
+    <ui:define name="content">
+        <h1 class="error-title">Error 404 - Página no encontrada</h1>
+        <p class="error-message">
+            La página que estás buscando no existe. Verifica la URL o regresa a la <h:link outcome="/cliente/home.xhtml" styleClass="error-link">página principal</h:link>.
+        </p>
+    </ui:define>
+</ui:composition>

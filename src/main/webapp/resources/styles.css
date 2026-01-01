@@ -1,0 +1,41 @@
+/* Modo claro (por defecto) */
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+.sidebar {
+    background-color: #e9ecef;
+    color: #212529;
+}
+.sidebar .nav-link {
+    color: #212529;
+}
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+}
+body .header, body footer {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Modo oscuro */
+[data-bs-theme="dark"] body {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+[data-bs-theme="dark"] .sidebar {
+    background-color: #343a40;
+    color: white;
+}
+[data-bs-theme="dark"] .sidebar .nav-link {
+    color: white;
+}
+[data-bs-theme="dark"] .sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+}
+[data-bs-theme="dark"] body .header, [data-bs-theme="dark"] body footer {
+    background-color: #495057;
+    color: white;
+}

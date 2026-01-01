@@ -1,0 +1,37 @@
+/* Estilos para páginas de error */
+body {
+    background-color: #f0f5f9; /* Tono azul claro */
+    color: #333;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+.error-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.error-title {
+    color: #e74c3c; /* Rojo para error */
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.error-link {
+    color: #3498db; /* Azul para enlaces */
+    text-decoration: none;
+}
+
+.error-link:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,96 @@
+<ui:composition
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Registrarse</h1>
+        <p>Regístrate para intercambiar libros.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <h:form id="formRegistro">
+            <h:messages styleClass="text-danger" globalOnly="true" />
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <h:outputLabel for="nombre" value="Nombre" styleClass="form-label" />
+                    <h:inputText id="nombre" value="#{ctrlUsuarios.usuario.nombre}" styleClass="form-control" />
+                    <h:message for="nombre" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="apellido1" value="Apellido 1" styleClass="form-label" />
+                    <h:inputText id="apellido1" value="#{ctrlUsuarios.usuario.apellido1}" styleClass="form-control" />
+                    <h:message for="apellido1" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="apellido2" value="Apellido 2" styleClass="form-label" />
+                    <h:inputText id="apellido2" value="#{ctrlUsuarios.usuario.apellido2}" styleClass="form-control" />
+                    <h:message for="apellido2" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="sexo" value="Sexo" styleClass="form-label" />
+                    <h:selectOneMenu id="sexo" value="#{ctrlUsuarios.usuario.sexo}" styleClass="form-select">
+                        <f:selectItem itemValue="Masculino" itemLabel="Masculino" />
+                        <f:selectItem itemValue="Femenino" itemLabel="Femenino" />
+                        <f:selectItem itemValue="Otro" itemLabel="Otro" />
+                    </h:selectOneMenu>
+                    <h:message for="sexo" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="email" value="Correo electrónico" styleClass="form-label" />
+                    <h:inputText id="email" value="#{ctrlUsuarios.usuario.email}" required="true" styleClass="form-control">
+                        <f:validateRegex pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" message="Formato de correo incorrecto" />
+                    </h:inputText>
+
+                    <h:message for="email" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="fechaNacimiento" value="Fecha de nacimiento" styleClass="form-label" />
+                    <h:inputText id="fechaNacimiento" value="#{ctrlUsuarios.usuario.fechaNacimiento}" styleClass="form-control">
+                        <f:convertDateTime pattern="dd-MM-yyyy" />
+                    </h:inputText>
+                    <h:message for="fechaNacimiento" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="username" value="Nombre de usuario" styleClass="form-label" />
+                    <h:inputText id="username" value="#{ctrlUsuarios.usuario.nombreUsuario}" styleClass="form-control" />
+                    <h:message for="username" styleClass="text-danger" />
+                </div>
+                <div class="col-md-4">
+                    <h:outputLabel for="password" value="Contraseña" styleClass="form-label" />
+                    <h:inputSecret id="password" value="#{ctrlUsuarios.usuario.contrasena}" styleClass="form-control" />
+                    <h:message for="password" styleClass="text-danger" />
+                </div>
+                <div class="col-12">
+                    <h:commandButton value="Registrarse" action="#{ctrlUsuarios.crea()}" styleClass="btn btn-primary w-100" />
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link active">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

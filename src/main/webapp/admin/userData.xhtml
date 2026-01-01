@@ -1,0 +1,91 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+   <ui:define name="top">
+      <h1>Resumen del Usuario</h1>
+      <p>Aqui puede ver los datos del usuario</p>
+   </ui:define>
+   <ui:define name="metadata">
+      <f:metadata>
+         <f:viewParam name="nombreUsuario" value="#{ctrlUsuarios.usuario.nombreUsuario}"/>
+         <f:viewAction action="#{ctrlUsuarios.editRow()}" />
+      </f:metadata>
+   </ui:define>
+   <ui:define name="extraContent">
+      <h:panelGroup rendered="#{ctrlUsuarios.usuario.nombreUsuario != null}">
+
+
+         <table class="table table-striped">
+            <tr>
+               <th>Nombre de Usuario</th>
+               <td>#{ctrlUsuarios.usuario.nombreUsuario}</td>
+            </tr>
+            <tr>
+               <th>Nombre</th>
+               <td>#{ctrlUsuarios.usuario.nombre}</td>
+            </tr>
+            <tr>
+               <th>Apellido 1</th>
+               <td>#{ctrlUsuarios.usuario.apellido1}</td>
+            </tr>
+            <tr>
+               <th>Apellido 2</th>
+               <td>#{ctrlUsuarios.usuario.apellido2}</td>
+            </tr>
+            <tr>
+               <th>Sexo</th>
+               <td>#{ctrlUsuarios.usuario.sexo}</td>
+            </tr>
+            <tr>
+               <th>Email</th>
+               <td>#{ctrlUsuarios.usuario.email}</td>
+            </tr>
+            <tr>
+               <th>Fecha de Nacimiento</th>
+               <td>
+                  <h:outputText value="#{ctrlUsuarios.usuario.fechaNacimiento}">
+                     <f:convertDateTime pattern="dd/MM/yyyy" />
+                  </h:outputText>
+               </td>
+            </tr>
+         </table>
+
+         <h:panelGroup style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+            <h:button value="Volver" outcome="users.xhtml" styleClass="btn btn-primary" />
+         </h:panelGroup>
+      </h:panelGroup>
+   </ui:define>
+
+   <ui:define name="left">
+      <li class="nav-item">
+         <h:link outcome="home" styleClass="nav-link">
+            <i class="bi bi-house-door"></i> Home
+         </h:link>
+      </li>
+      <li>
+         <h:link outcome="login" styleClass="nav-link">
+            <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+         </h:link>
+      </li>
+      <li>
+         <h:link outcome="user" styleClass="nav-link active">
+            <i class="bi bi-pencil"></i> Registrarse
+         </h:link>
+      </li>
+      <li class="nav-item">
+         <h:link outcome="libro" styleClass="nav-link">
+            <i class="bi bi-book"></i> Libros
+         </h:link>
+      </li>
+      <li>
+         <h:link outcome="exchange" styleClass="nav-link">
+            <i class="bi bi-recycle"></i> Intercambio de libros
+         </h:link>
+      </li>
+   </ui:define>
+
+</ui:composition>

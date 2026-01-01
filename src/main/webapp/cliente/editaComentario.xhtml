@@ -1,0 +1,72 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        xmlns:c="jakarta.tags.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="extraContent">
+
+        <f:metadata>
+            <f:viewParam name="idComentario" value="#{ctrlComentarios.idComentarioEditar}" />
+            <f:viewAction action="#{ctrlComentarios.cargarComentarioParaEditar(ctrlComentarios.idComentarioEditar)}" />
+        </f:metadata>
+
+        <h:form id="formComentario" styleClass="mt-4">
+            <h2>Editar Comentario</h2>
+
+            <div class="mb-3">
+                <h:outputLabel for="comentarios" value="Comentario:" styleClass="form-label" />
+                <h:inputTextarea id="comentarios" value="#{ctrlComentarios.comentario.texto}"
+                                 rows="5" cols="50" required="true"
+                                 styleClass="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <h:outputLabel for="puntuacion" value="Puntuación:" styleClass="form-label" />
+                <h:selectOneMenu id="puntuacion"
+                                 value="#{ctrlComentarios.comentario.puntuacion}"
+                                 styleClass="form-select"
+                                 required="true" requiredMessage="Debe seleccionar una puntuación">
+                    <f:selectItem itemValue="" itemLabel="Seleccione una puntuación" noSelectionOption="true" />
+                    <c:forEach var="i" begin="1" end="5">
+                        <f:selectItem itemValue="#{i}"
+                                      itemLabel="#{i} – #{i == 1 ? 'Malo'
+                                                        : i == 2 ? 'Aceptable'
+                                                        : i == 3 ? 'Bueno'
+                                                        : i == 4 ? 'Muy bueno'
+                                                        : 'Excelente'}" />
+                    </c:forEach>
+                </h:selectOneMenu>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <h:commandButton value="Actualizar" action="#{ctrlComentarios.actualizarComentario}" styleClass="btn btn-success" />
+                <h:link value="Cancelar" outcome="visualizaLibro" styleClass="btn btn-secondary">
+                    <f:param name="id" value="#{ctrlComentarios.idLibro}" />
+                </h:link>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+</ui:composition>
+

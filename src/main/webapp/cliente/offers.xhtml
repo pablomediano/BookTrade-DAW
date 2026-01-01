@@ -1,0 +1,126 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Ofertas de Intercambio</h1>
+        <p>Aquí puedes ver las ofertas de intercambio disponibles y contactar con los usuarios.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <!-- Barra de búsqueda con filtro -->
+        <h:form id="formBusqueda" styleClass="mb-3 d-flex align-items-center gap-2" onsubmit="return false;">
+            <h:outputLabel for="buscar" value="Buscar:" styleClass="me-2" />
+            <h:inputText id="buscar" value="#{SolicitudCambio.filtro}" placeholder="Buscar libro ofrecido o deseado..." styleClass="form-control me-2">
+                <!-- Ejecutar búsqueda con AJAX en keyup -->
+                <f:ajax event="keyup" execute="@this" render=":offersForm:tablaSolicitudes"/>
+            </h:inputText>
+            <h:commandButton id="btnMostrarTodos" value="Mostrar todos" action="#{SolicitudCambio.setFiltro('')}" styleClass="btn btn-secondary">
+                <f:ajax execute="@this" render=":offersForm:tablaSolicitudes"/>
+            </h:commandButton>
+        </h:form>
+
+        <h:form id="offersForm">
+
+            <h:panelGroup id="mensajeNoOfertas" layout="block"
+                          styleClass="alert alert-warning text-center"
+                          rendered="#{empty SolicitudCambio.listaOfertas}">
+                <h:outputText value="No hay ofertas en este momento. Vuelve más tarde." />
+            </h:panelGroup>
+
+            <h:dataTable id="tablaSolicitudes" value="#{SolicitudCambio.listaOfertas}" var="oferta"
+                         styleClass="table table-striped text-center"
+                         rendered="#{not empty SolicitudCambio.listaOfertas}">
+
+                <h:column>
+                    <f:facet name="header">Código de Solicitud</f:facet>
+                    #{oferta.codigoSolicitud}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Usuario</f:facet>
+                    #{oferta.usuario.nombreUsuario}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Libro Ofrecido</f:facet>
+                    #{oferta.libroOfrecido.titulo}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Estado</f:facet>
+                    #{oferta.libroOfrecido.estado}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Libro Deseado</f:facet>
+                    #{oferta.libroDeseado}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Comentarios</f:facet>
+                    #{oferta.comentarios}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Fecha</f:facet>
+                    #{oferta.fechaSolicitud}
+                </h:column>
+
+                <h:column style="text-align: center; vertical-align: middle;">
+                    <f:facet name="header">Acciones</f:facet>
+
+                    <h:panelGroup layout="block" style="display: flex; justify-content: center; gap: 10px;">
+
+                        <h:link value="Contactar"
+                                outcome="contactar.xhtml"
+                                styleClass="btn btn-success btn-sm">
+                            <f:param name="codigoSolicitud" value="#{oferta.codigoSolicitud}" />
+                        </h:link>
+
+
+                        <h:commandButton value="Eliminar"
+                                         action="#{SolicitudCambio.eliminarSolicitud(oferta)}"
+                                         styleClass="btn btn-danger btn-sm"
+                                         onclick="return confirm('¿Estás seguro de que quieres eliminar esta solicitud?');"
+                                         rendered="#{oferta.usuario.nombreUsuario eq SolicitudCambio.usuarioActual.nombreUsuario}">
+                            <f:ajax execute="@this" render="offersForm tablaSolicitudes mensajeNoOfertas" />
+                        </h:commandButton>
+
+                        <h:link value="Editar"
+                                outcome="updateRequest.xhtml"
+                                styleClass="btn btn-warning btn-sm"
+                                rendered="#{oferta.usuario.nombreUsuario eq SolicitudCambio.usuarioActual.nombreUsuario}">
+                            <f:param name="codigoSolicitud" value="#{oferta.codigoSolicitud}" />
+                        </h:link>
+
+                    </h:panelGroup>
+
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <h:button value="Volver a Inicio" outcome="/cliente/home.xhtml" styleClass="btn btn-primary" />
+            <h:button value="Crear Oferta de Intercambio" outcome="/cliente/exchangeRequest.xhtml" styleClass="btn btn-primary" />
+        </div>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

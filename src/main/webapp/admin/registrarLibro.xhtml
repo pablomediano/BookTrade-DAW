@@ -1,0 +1,82 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="jakarta.faces.core"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Realizar registro de libro</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <h2>Registra tu libro</h2>
+        <p>Completa los datos para completar el registro del libro.</p>
+
+        <h:form>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h:outputLabel for="titulo" value="Título" styleClass="form-label" />
+                    <h:inputText id="titulo" value="#{ctrlLibros.libro.titulo}" styleClass="form-control" placeholder="Título del libro" required="true" requiredMessage="El título no puede estar vacío" />
+                    <h:message for="titulo" styleClass="text-danger" />
+                </div>
+
+                <div class="col-md-6">º
+                    <h:outputLabel for="autor" value="Autor" styleClass="form-label" />
+                    <h:inputText id="autor" value="#{ctrlLibros.libro.autor}" styleClass="form-control" placeholder="Autor" required="true" requiredMessage="El autor no puede estar vacío" />
+                    <h:message for="autor" styleClass="text-danger" />
+                </div>
+
+                <div class="col-md-6">
+                    <h:outputLabel for="comentarios" value="Comentarios adicionales" styleClass="form-label" />
+                    <h:inputTextarea id="comentarios" value="#{ctrlLibros.libro.descripcion}" styleClass="form-control" rows="3" placeholder="Escribe detalles adicionales sobre el intercambio" />
+                </div>
+
+                <div class="col-md-6">
+                    <h:outputLabel for="estado" value="Estado del libro" styleClass="form-label" />
+                    <h:selectOneMenu id="estado" value="#{ctrlLibros.libro.estado}" styleClass="form-select" required="true" requiredMessage="Debe seleccionar un estado del libro">
+                        <f:selectItem itemValue="" itemLabel="Seleccione un estado" noSelectionOption="true" />
+                        <f:selectItem itemValue="Nuevo" itemLabel="Nuevo" />
+                        <f:selectItem itemValue="Usado - Buen estado" itemLabel="Usado - Buen estado" />
+                        <f:selectItem itemValue="Usado - Aceptable" itemLabel="Usado - Aceptable" />
+                    </h:selectOneMenu>
+                    <h:message for="estado" styleClass="text-danger" />
+                </div>
+
+                <div class="col-12">
+                    <h:commandButton value="Registrar" action="#{ctrlLibros.crea()}" styleClass="btn btn-primary w-100" />
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="register" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

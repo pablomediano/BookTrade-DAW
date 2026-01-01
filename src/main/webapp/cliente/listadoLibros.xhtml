@@ -1,0 +1,96 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="jakarta.faces.core"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Libros registrados</h1>
+        <p>Aquí puedes ver los libros registrados, editarlos y borrarlos de la lista.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <!-- Barra de búsqueda con botón Mostrar todos -->
+        <h:form id="formBusqueda" styleClass="mb-3 d-flex align-items-center gap-2" onsubmit="return false;">
+            <h:outputLabel for="buscar" value="Buscar:" styleClass="me-2" />
+            <h:inputText id="buscar" value="#{ctrlLibros.filtro}" placeholder="Título o autor..." styleClass="form-control me-2" onkeypress="if(event.keyCode===13){event.preventDefault();}">
+                <!-- AJAX on keyup, no default enter submit -->
+                <f:ajax event="keyup" execute="@this" render=":formLibros:librosContainer"/>
+                <f:ajax event="keyup" execute="@this" render=":formLibros:librosContainer"/>
+            </h:inputText>
+            <h:commandButton id="btnMostrarTodos" value="Mostrar todos" action="#{ctrlLibros.resetFiltro}" styleClass="btn btn-secondary">
+                <f:ajax execute="@this" render=":formLibros:librosContainer :formBusqueda:buscar"/>
+            </h:commandButton>
+        </h:form>
+
+        <!-- Sección scrollable exclusiva para la lista de libros -->
+        <section class="scrollable-libros-section" style="max-height:400px; overflow-y:auto;">
+            <h:form id="formLibros">
+                <!-- Contenedor único para tabla + mensaje -->
+                <h:panelGroup id="librosContainer" layout="block">
+
+                    <h:panelGroup id="mensajeNoLibros" layout="block"
+                                  styleClass="text-center"
+                                  rendered="#{empty ctrlLibros.libros}">
+                        <h:outputText value="No hay libros registrados." styleClass="alert alert-warning d-block mb-3" />
+                    </h:panelGroup>
+
+                    <h:dataTable id="tablaLibros" value="#{ctrlLibros.libros}" var="libro"
+                                 styleClass="table table-striped text-center"
+                                 rendered="#{not empty ctrlLibros.libros}">
+                        <h:column><f:facet name="header">Código</f:facet>#{libro.id}</h:column>
+                        <h:column><f:facet name="header">Título</f:facet>#{libro.titulo}</h:column>
+                        <h:column><f:facet name="header">Autor</f:facet>#{libro.autor}</h:column>
+                        <h:column><f:facet name="header">Estado</f:facet>#{libro.estado}</h:column>
+                        <h:column><f:facet name="header">Usuario</f:facet>#{libro.usuario.nombreUsuario}</h:column>
+                        <h:column>
+                            <f:facet name="header">Opciones</f:facet>
+                            <h:button styleClass="btn btn-light btn-sm" value="Visualizar" outcome="visualizaLibro">
+                                <f:param name="id" value="#{libro.id}" />
+                            </h:button>
+                            <h:button styleClass="btn btn-warning btn-sm" value="Editar" outcome="editaLibro"
+                                      rendered="#{libro.usuario.nombreUsuario eq ctrlLibros.usuarioActual.nombreUsuario or facesContext.externalContext.isUserInRole('ADMINISTRADORES')}">
+                                <f:param name="id" value="#{libro.id}" />
+                            </h:button>
+                            <h:commandButton value="Eliminar"
+                                             action="#{ctrlLibros.borra(libro)}"
+                                             styleClass="btn btn-danger btn-sm"
+                                             onclick="return confirm('¿Estás seguro de que quieres eliminar este libro?');"
+                                             rendered="#{libro.usuario.nombreUsuario eq ctrlLibros.usuarioActual.nombreUsuario or facesContext.externalContext.isUserInRole('ADMINISTRADORES')}">
+                                <f:ajax execute="@this" render=":formLibros:librosContainer"/>
+                            </h:commandButton>
+                        </h:column>
+                    </h:dataTable>
+
+                </h:panelGroup>
+            </h:form>
+        </section>
+
+        <!-- botones de navegación inferiores -->
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <h:button value="Volver a Inicio" outcome="/cliente/home.xhtml" styleClass="btn btn-primary" />
+            <h:button value="Registrar libro" outcome="/cliente/registrarLibro.xhtml" styleClass="btn btn-primary" />
+        </div>
+    </ui:define>
+
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,81 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Editar Solicitud</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <f:metadata>
+            <f:viewParam name="codigoSolicitud" />
+            <f:event type="preRenderView" listener="#{SolicitudCambio.cargarSolicitudDesdeURL}" />
+        </f:metadata>
+
+        <h:form id="editForm">
+            <h3>Modificar Detalles de la Solicitud</h3>
+
+            <h:panelGrid columns="2" styleClass="table">
+
+                <h:outputLabel for="usuarioEdit" value="Usuario:" />
+                <h:inputText id="usuarioEdit"
+                             value="#{SolicitudCambio.solicitud.usuario.nombreUsuario}"
+                             readonly="true" styleClass="form-control" />
+
+
+                <h:outputLabel for="libroOfrecidoEdit" value="Libro Ofrecido:" />
+                <h:inputText id="libroOfrecidoEdit" value="#{SolicitudCambio.solicitud.libroOfrecido}" required="true" />
+
+                <h:outputLabel for="libroDeseadoEdit" value="Libro Deseado:" />
+                <h:inputText id="libroDeseadoEdit" value="#{SolicitudCambio.solicitud.libroDeseado}" required="true" />
+
+                <h:outputLabel for="comentariosEdit" value="Comentarios:" />
+                <h:inputTextarea id="comentariosEdit" value="#{SolicitudCambio.solicitud.comentarios}" />
+            </h:panelGrid>
+            <h:panelGroup style="display: flex; justify-content: center; gap: 15px; width: 100%;">
+                <h:commandButton value="Actualizar Solicitud"
+                                 action="#{SolicitudCambio.actualizarSolicitud()}"
+                                 styleClass="btn btn-primary"
+                                 onclick="return confirm('¿Estás seguro de que quieres actualizar esta solicitud?');">
+                    <f:ajax execute="@form" render="editForm" />
+                </h:commandButton>
+
+                <h:button value="Cancelar"
+                          outcome="/cliente/offers.xhtml"
+                          styleClass="btn btn-secondary" />
+            </h:panelGroup>
+
+
+
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>

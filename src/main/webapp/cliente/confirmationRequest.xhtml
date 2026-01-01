@@ -1,0 +1,70 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Solicitud de Intercambio Registrada</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <h:panelGroup rendered="#{SolicitudCambio.solicitud.solicitudConfirmada}">
+            <div class="alert alert-success" role="alert">
+                <h3>¡Tu solicitud ha sido registrada con éxito!</h3>
+                <p>A continuación, puedes revisar los detalles de tu solicitud.</p>
+            </div>
+
+            <h2>Resumen de tu solicitud</h2>
+            <table class="table table-striped">
+                <tr>
+                    <th>Libro Ofrecido</th>
+                    <td>#{SolicitudCambio.solicitud.libroOfrecido.titulo}</td>
+                </tr>
+                <tr>
+                    <th>Estado Libro</th>
+                    <td>#{SolicitudCambio.solicitud.libroOfrecido.estado}</td>
+                </tr>
+                <tr>
+                    <th>Libro Deseado</th>
+                    <td>#{SolicitudCambio.solicitud.libroDeseado}</td>
+                </tr>
+                <tr>
+                    <th>Comentarios Adicionales</th>
+                    <td>#{SolicitudCambio.solicitud.comentarios}</td>
+                </tr>
+                <tr>
+                    <th>Fecha de la solicitud</th>
+                    <td>#{SolicitudCambio.solicitud.fechaSolicitud}</td>
+                </tr>
+            </table>
+
+
+            <h:button value="Nueva solicitud" outcome="/cliente/exchangeRequest.xhtml" styleClass="btn btn-primary me-2" />
+            <h:button value="Consultar ofertas de intercambio" outcome="/cliente/offers.xhtml" styleClass="btn btn-primary" />
+
+
+
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+
+</ui:composition>

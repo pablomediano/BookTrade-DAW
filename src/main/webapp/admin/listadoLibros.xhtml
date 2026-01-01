@@ -1,0 +1,101 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="jakarta.faces.core"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Libros registrados</h1>
+        <p>Aquí puedes ver los libros registrados, editarlos y borrarlos de la lista.</p>
+    </ui:define>
+
+    <ui:define name="extraContent">
+        <h:form id="formLibros">
+
+            <!-- Mensaje cuando no hay libros -->
+            <h:panelGroup id="mensajeNoLibros" layout="block"
+                          styleClass="text-center"
+                          rendered="#{empty ctrlLibros.libros}">
+                <h:outputText value="No hay libros registrados." styleClass="alert alert-warning d-block mb-3" />
+            </h:panelGroup>
+
+            <!-- Tabla de libros -->
+            <h:dataTable id="tablaLibros" value="#{ctrlLibros.libros}" var="libro"
+                         styleClass="table table-striped text-center"
+                         rendered="#{not empty ctrlLibros.libros}">
+                <h:column>
+                    <f:facet name="header">Código del libro</f:facet>
+                    #{libro.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Título</f:facet>
+                    #{libro.titulo}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Autor</f:facet>
+                    #{libro.autor}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Estado</f:facet>
+                    #{libro.estado}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Usuario</f:facet>
+                    #{libro.usuario.nombreUsuario}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Opciones</f:facet>
+                    <h:button styleClass="btn btn-light" value="Visualizar" outcome="visualizaLibro">
+                        <f:param name="id" value="#{libro.id}" />
+                    </h:button>&#160;
+                    <h:button styleClass="btn btn-warning btn-sm" value="Editar" outcome="editaLibro">
+                        <f:param name="id" value="#{libro.id}" />
+                    </h:button>&#160;
+                    <h:commandButton value="Eliminar"
+                                     action="#{ctrlLibros.borra(libro)}"
+                                     styleClass="btn btn-danger btn-sm"
+                                     onclick="return confirm('¿Estás seguro de que quieres eliminar este libro?');">
+                        <f:ajax execute="@this" render="formLibros tablaLibros mensajeNoLibros" />
+                    </h:commandButton>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <h:button value="Volver a Inicio" outcome="/cliente/home.xhtml" styleClass="btn btn-primary" />
+            <h:button value="Registrar libro" outcome="/cliente/registrarLibro.xhtml" styleClass="btn btn-primary" />
+        </div>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="login" styleClass="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="user" styleClass="nav-link">
+                <i class="bi bi-pencil"></i> Registrarse
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link active">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+
+
+    </ui:define>
+
+</ui:composition>

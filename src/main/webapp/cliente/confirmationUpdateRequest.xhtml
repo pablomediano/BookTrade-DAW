@@ -1,0 +1,82 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:f="jakarta.faces.core"
+        template="/WEB-INF/plantillas/index.xhtml">
+
+    <ui:define name="top">
+        <h1>Solicitud Actualizada</h1>
+    </ui:define>
+
+    <ui:define name="extraContent">
+
+        <f:metadata>
+            <f:viewParam name="codigoSolicitud" value="#{SolicitudCambio.solicitud.codigoSolicitud}" />
+            <f:event type="preRenderView" listener="#{SolicitudCambio.cargarSolicitudDesdeURL}" />
+        </f:metadata>
+
+        <h:panelGroup rendered="#{SolicitudCambio.solicitud.codigoSolicitud != null}">
+            <div class="alert alert-success" role="alert">
+                <h3>¡Tu solicitud ha sido actualizada con éxito!</h3>
+                <p>A continuación, puedes revisar los detalles de la solicitud modificada.</p>
+            </div>
+
+            <h2>Resumen de la solicitud</h2>
+            <table class="table table-striped">
+                <tr>
+                    <th>Código de Solicitud</th>
+                    <td>#{SolicitudCambio.solicitud.codigoSolicitud}</td>
+                </tr>
+                <tr>
+                    <th>Usuario</th>
+                    <td>#{SolicitudCambio.solicitud.usuario.nombreUsuario}</td>
+                </tr>
+                <tr>
+                    <th>Libro Ofrecido</th>
+                    <td>#{SolicitudCambio.solicitud.libroOfrecido.titulo}</td>
+                </tr>
+                <tr>
+                    <th>Estado Libro</th>
+                    <td>#{SolicitudCambio.solicitud.libroOfrecido.estado}</td>
+                </tr>
+                <tr>
+                    <th>Libro Deseado</th>
+                    <td>#{SolicitudCambio.solicitud.libroDeseado}</td>
+                </tr>
+                <tr>
+                    <th>Comentarios</th>
+                    <td>#{SolicitudCambio.solicitud.comentarios}</td>
+                </tr>
+                <tr>
+                    <th>Fecha de la solicitud</th>
+                    <td>#{SolicitudCambio.solicitud.fechaSolicitud}</td>
+                </tr>
+            </table>
+
+            <h:panelGroup style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                <h:button value="Editar nuevamente" outcome="/cliente/updateRequest.xhtml?codigoSolicitud=#{SolicitudCambio.solicitud.codigoSolicitud}" styleClass="btn btn-warning" />
+                <h:button value="Volver a las ofertas" outcome="/cliente/offers.xhtml" styleClass="btn btn-primary" />
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="left">
+        <li class="nav-item">
+            <h:link outcome="home" styleClass="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </h:link>
+        </li>
+        <li class="nav-item">
+            <h:link outcome="libro" styleClass="nav-link">
+                <i class="bi bi-book"></i> Libros
+            </h:link>
+        </li>
+        <li>
+            <h:link outcome="exchange" styleClass="nav-link active">
+                <i class="bi bi-recycle"></i> Intercambio de libros
+            </h:link>
+        </li>
+    </ui:define>
+
+</ui:composition>
